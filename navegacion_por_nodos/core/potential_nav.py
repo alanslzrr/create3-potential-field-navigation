@@ -11,7 +11,7 @@ from .potential_safety import saturate_wheel_speeds, emergency_stop_needed
 
 class CombinedPotentialNavigator:
     """
-    Navegación combinada (atractivo + repulsivo) adaptada de PL4.
+    Navegación combinada (atractivo + repulsivo) adaptada de Laboratorio 4.
     """
 
     def __init__(

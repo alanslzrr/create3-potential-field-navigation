@@ -1,20 +1,20 @@
 # config.yaml
 # Configuración del sistema de navegación Create3
-# Valores basados en PL2/examples probados en laboratorio
+# Valores basados en laboratorio_2_deteccion_de_obstaculos y ejemplos_sdk probados en laboratorio
 
 # Robot
 robot:
   name: "C3_UIEC_Grupo1"   # Nombre del robot Bluetooth
 
-# Motion (valores de examples/manual_move.py)
+# Motion (valores de ejemplos_sdk/manual_move.py)
 motion:
-  vel_default_cm_s: 15.0    # Velocidad lineal (cm/s) - examples/manual_move.py
-  giro_default_cm_s: 10.0   # Velocidad de giro (cm/s) - examples/manual_move.py  
-  track_width_cm: 23.5     # Ancho entre ruedas (cm) - examples/manual_move.py
+  vel_default_cm_s: 15.0    # Velocidad lineal (cm/s) - ejemplos_sdk/manual_move.py
+  giro_default_cm_s: 10.0   # Velocidad de giro (cm/s) - ejemplos_sdk/manual_move.py  
+  track_width_cm: 23.5     # Ancho entre ruedas (cm) - ejemplos_sdk/manual_move.py
   linear_scale: 1.0        # Factor de corrección lineal (calibración)
   angular_scale: 1.0       # Factor de corrección angular (calibración)
 
-# Safety (valores de PL2/T02_Etapa01.py, T02_Etapa02.py)
+# Safety (valores de laboratorio_2_deteccion_de_obstaculos/T02_Etapa01.py, T02_Etapa02.py)
 safety:
   ir_threshold: 160               # Safety actúa solo si la evasión falla
   safety_period_s: 0.1     # Período de muestreo de seguridad (s)
@@ -34,7 +34,7 @@ navigation:
 # Undock (parámetros explícitos)
 undock:
   back_cm: 30.0            # Retroceso desde dock (cm)
-  back_speed: 5.0          # Velocidad de retroceso (cm/s) - PL2
+  back_speed: 5.0          # Velocidad de retroceso (cm/s) - Laboratorio 2
   turn_deg: 180.0          # Giro tras retroceso (grados)
   turn_dir: "right"        # Dirección de giro: "right" o "left"
 

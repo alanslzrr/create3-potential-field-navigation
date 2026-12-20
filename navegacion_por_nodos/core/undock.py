@@ -5,7 +5,7 @@
 # 3) reset_navigation()
 # 4) feedback visual/sonoro y mensaje "listo para navegar"
 #
-# IMPORTANTE: Basado en ejemplos PL2 y manual_move.py
+# IMPORTANTE: Basado en el Laboratorio 2 y en ejemplos_sdk/manual_move.py
 # El robot Create3 se controla con set_wheel_speeds(), NO con navigate_to()
 
 import math
@@ -31,7 +31,7 @@ async def perform_undock(robot,
         back_speed: Velocidad de retroceso en cm/s (default: 5 cm/s)
     
     Nota: Esta implementación usa set_wheel_speeds() como en los ejemplos
-    PL2/T02_Etapa01.py y examples/manual_move.py que funcionan correctamente.
+    laboratorio_2_deteccion_de_obstaculos/T02_Etapa01.py y ejemplos_sdk/manual_move.py que funcionan correctamente.
     """
     # Señal de inicio
     await robot.set_lights_on_rgb(0, 128, 255)  # AZUL

@@ -1,6 +1,6 @@
 # core/safety.py
 # Safety no intrusivo con override inmediato
-# Basado en valores probados de PL2/examples
+# Basado en valores probados de laboratorio_2_deteccion_de_obstaculos y ejemplos_sdk
 
 import asyncio
 from typing import Optional
@@ -11,12 +11,12 @@ class SafetyMonitorV2:
     - Por defecto DESACTIVADO en teleop manual
     - Señal visual + frenado momentáneo (no bloquea)
     - Override inmediato con comando 'clear'
-    - Valores de sensores alineados con PL2/examples
+    - Valores de sensores alineados con laboratorio_2_deteccion_de_obstaculos y ejemplos_sdk
     """
     
     def __init__(self, robot, ir_threshold: int = 120, period_s: float = 0.1, front_idx=(2, 3, 4)):
         self.robot = robot
-        self.ir_threshold = ir_threshold  # Valor de PL2 (120 = ~15 cm)
+        self.ir_threshold = ir_threshold  # Valor de Laboratorio 2 (120 = ~15 cm)
         self.period_s = period_s
         self.front_idx = tuple(front_idx)
         self._task: Optional[asyncio.Task] = None
@@ -53,7 +53,7 @@ class SafetyMonitorV2:
             try:
                 hazard = False
                 
-                # 1) IR proximidad - valores ALTOS = obstáculo cerca (PL2)
+                # 1) IR proximidad - valores ALTOS = obstáculo cerca (Laboratorio 2)
                 try:
                     sensors = (await self.robot.get_ir_proximity()).sensors
                     # Usar SOLO índices frontales configurados (p.ej., 2,3,4)

@@ -1,13 +1,13 @@
 """
 Configuración completa de navegación por campos de potencial.
-Basada en PL4/src/config.py con opción de sobrescribir parámetros desde
-Proyecto_Final/config.yaml (sección potential_nav).
+Basada en laboratorio_4_potencial_punto_a_punto/src/config.py con opción de sobrescribir parámetros desde
+navegacion_por_nodos/config.yaml (sección potential_nav).
 """
 
 import os
 import yaml
 
-# Defaults copiados de PL4/src/config.py
+# Defaults copiados de laboratorio_4_potencial_punto_a_punto/src/config.py
 
 BLUETOOTH_NAME = "C3_UIEC_Grupo1"
 WHEEL_BASE_CM = 23.5

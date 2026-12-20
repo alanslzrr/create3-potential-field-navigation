@@ -1,4 +1,4 @@
-"""Implementación completa adaptada desde PL4/src/potential_fields.py."""
+"""Implementación completa adaptada desde laboratorio_4_potencial_punto_a_punto/src/potential_fields.py."""
 
 import math
 from . import potential_config as config

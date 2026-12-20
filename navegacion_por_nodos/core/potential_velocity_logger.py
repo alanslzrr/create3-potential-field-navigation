@@ -1,4 +1,4 @@
-"""Velocity logger adaptado de PL4/src/velocity_logger.py."""
+"""Velocity logger adaptado de laboratorio_4_potencial_punto_a_punto/src/velocity_logger.py."""
 
 import csv
 import time

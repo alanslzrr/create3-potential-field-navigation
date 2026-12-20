@@ -1,4 +1,4 @@
-"""Sensor logger adaptado de PL4/src/sensor_logger.py."""
+"""Sensor logger adaptado de laboratorio_4_potencial_punto_a_punto/src/sensor_logger.py."""
 
 import asyncio
 from . import potential_config as config

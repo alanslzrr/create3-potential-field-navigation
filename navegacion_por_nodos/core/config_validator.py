@@ -1,27 +1,27 @@
 # core/config_validator.py
-# Validador de configuración basado en valores probados de PL2/examples
+# Validador de configuración basado en valores probados de laboratorio_2_deteccion_de_obstaculos y ejemplos_sdk
 # Extrae valores exactos de los laboratorios y ejemplos funcionando
 
 import yaml
 import os
 from typing import Dict, Any, Tuple
 
-# Valores de referencia extraídos de PL2/examples (PROBADOS)
+# Valores de referencia extraídos de laboratorio_2_deteccion_de_obstaculos y ejemplos_sdk (PROBADOS)
 REFERENCE_VALUES = {
-    # PL2/T02_Etapa01.py, T02_Etapa02.py, etc.
+    # laboratorio_2_deteccion_de_obstaculos/T02_Etapa01.py, T02_Etapa02.py, etc.
     "ir_obs_threshold": 120,      # ~15 cm (CRÍTICO: no modificar)
     "ir_dir_threshold": 200,      # Umbral para decisión de giro (CRÍTICO: no cambiar)
     
-    # examples/manual_move.py
+    # ejemplos_sdk/manual_move.py
     "vel_advance": 15,            # Avance/retroceso (cm/s)
     "vel_giro": 10,               # Diferencia entre ruedas para girar (cm/s)
     "track_width_cm": 23.5,       # Geometría del robot (distancia entre ruedas)
     
-    # examples/ir_proximity_obstacles.py
+    # ejemplos_sdk/ir_proximity_obstacles.py
     "ir_threshold_obstacles": 150, # Umbral para obstáculos
     
-    # PL2 - velocidades de navegación
-    "vel_navigation": 5,          # Velocidad de navegación en PL2 (cm/s)
+    # Laboratorio 2 - velocidades de navegación
+    "vel_navigation": 5,          # Velocidad de navegación en Laboratorio 2 (cm/s)
     
     # Geometría y cálculos
     "deg_por_seg": None,          # Se calcula: (2.0 * GIRO / ANCHO_EJE_CM) * (180.0 / math.pi)
@@ -64,12 +64,12 @@ def validate_config(config_path: str = "config.yaml") -> Tuple[bool, Dict[str, A
     if 'name' not in robot_config:
         errors.append("robot.name faltante")
     
-    # Validar motion (valores de examples/manual_move.py)
+    # Validar motion (valores de ejemplos_sdk/manual_move.py)
     motion_config = config.get('motion', {})
     expected_motion = {
-        'vel_default_cm_s': (15, 25),      # Rango basado en examples
-        'giro_default_cm_s': (8, 15),      # Rango basado en examples  
-        'track_width_cm': (23.0, 24.0),    # Valor exacto de examples
+        'vel_default_cm_s': (15, 25),      # Rango basado en ejemplos_sdk
+        'giro_default_cm_s': (8, 15),      # Rango basado en ejemplos_sdk  
+        'track_width_cm': (23.0, 24.0),    # Valor exacto de ejemplos_sdk
         'linear_scale': (0.5, 1.5),        # Factor de corrección lineal
         'angular_scale': (0.5, 1.5),       # Factor de corrección angular
     }
@@ -85,10 +85,10 @@ def validate_config(config_path: str = "config.yaml") -> Tuple[bool, Dict[str, A
             except (ValueError, TypeError):
                 errors.append(f"motion.{key} debe ser numérico")
     
-    # Validar safety (valores de PL2)
+    # Validar safety (valores de Laboratorio 2)
     safety_config = config.get('safety', {})
     expected_safety = {
-        'ir_threshold': (100, 200),        # Rango basado en PL2 (120) y examples (150)
+        'ir_threshold': (100, 200),        # Rango basado en Laboratorio 2 (120) y ejemplos_sdk (150)
         'safety_period_s': (0.05, 0.5),    # Rango razonable
         'enable_auto_brake': bool,          # Debe ser boolean
     }
@@ -114,7 +114,7 @@ def validate_config(config_path: str = "config.yaml") -> Tuple[bool, Dict[str, A
     undock_config = config.get('undock', {})
     expected_undock = {
         'back_cm': (10, 50),               # Rango razonable
-        'back_speed': (3, 10),             # Rango basado en PL2 (5 cm/s)
+        'back_speed': (3, 10),             # Rango basado en Laboratorio 2 (5 cm/s)
         'turn_deg': (0, 360),              # Cualquier ángulo
         'turn_dir': ['left', 'right'],     # Valores válidos
     }
