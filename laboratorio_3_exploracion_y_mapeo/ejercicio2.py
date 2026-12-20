@@ -68,8 +68,10 @@ from irobot_edu_sdk.backend.bluetooth import Bluetooth
 from irobot_edu_sdk.robots import event, Create3
 
 # ── constantes ────────────────────────────────────────────────────────────
-FILE_NAME        = Path("T03_Entorno.jsonl")
-EDGES_FILE_NAME  = Path("T03_Entorno_edges.jsonl")  # reproducir sin sensores
+# Los ficheros de datos se guardan en datos/, junto a este script
+DATA_DIR = Path(__file__).resolve().parent / "datos"
+FILE_NAME        = DATA_DIR / "T03_Entorno.jsonl"
+EDGES_FILE_NAME  = DATA_DIR / "T03_Entorno_edges.jsonl"  # reproducir sin sensores
 IR_OBS_THRESHOLD = 120
 IR_DIR_THRESHOLD = 200
 POS_EPS          = 5.0

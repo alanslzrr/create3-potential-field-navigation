@@ -77,8 +77,10 @@ from irobot_edu_sdk.backend.bluetooth import Bluetooth
 from irobot_edu_sdk.robots import event, Create3
 
 # ── constantes ────────────────────────────────────────────────────────────
-FILE_NAME        = Path("T03_Entorno.jsonl")
-EDGES_FILE_NAME  = Path("T03_Entorno_edges.jsonl")  # plan previo (si existe)
+# Los ficheros de datos se guardan en datos/, junto a este script
+DATA_DIR = Path(__file__).resolve().parent / "datos"
+FILE_NAME        = DATA_DIR / "T03_Entorno.jsonl"
+EDGES_FILE_NAME  = DATA_DIR / "T03_Entorno_edges.jsonl"  # plan previo (si existe)
 IR_OBS_THRESHOLD = 120
 IR_DIR_THRESHOLD = 200
 POS_EPS          = 5.0
@@ -222,7 +224,7 @@ async def play(rbt):
         nonlocal active_edges_manager
         if active_edges_manager is None:
             ts = time.strftime("%Y%m%d_%H%M%S", time.gmtime())
-            new_path = Path(f"T03_Entorno_edges_{ts}.jsonl")
+            new_path = DATA_DIR / f"T03_Entorno_edges_{ts}.jsonl"
             print(f"[Desvío] Nuevo fichero de aristas: {new_path}")
             active_edges_manager = EdgeManager(new_path)
         return active_edges_manager

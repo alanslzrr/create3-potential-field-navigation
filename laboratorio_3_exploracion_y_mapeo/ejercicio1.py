@@ -34,7 +34,7 @@ ESTRUCTURAS DE DATOS:
 
 ALMACENAMIENTO PERSISTENTE:
 - Formato: JSON-Lines (.jsonl) para escritura incremental
-- Ubicación: T03_Entorno.jsonl
+- Ubicación: datos/T03_Entorno.jsonl
 - Datos: ID, coordenadas (x,y,θ), lecturas IR, timestamp ISO-UTC
 
 CRITERIOS DE FINALIZACIÓN:
@@ -63,8 +63,10 @@ from irobot_edu_sdk.robots import event, Create3
 # - FILE_NAME:        Secuencia de "lugares" (nodos) detectados al detenerse por obstáculo
 # - EDGES_FILE_NAME:  Secuencia de "aristas" (giro elegido + distancia entre lugares consecutivos)
 # Umbrales de sensores IR y tolerancias espaciales de deduplicación de lugares.
-FILE_NAME           = Path("T03_Entorno.jsonl")  # persistencia línea-a-línea
-EDGES_FILE_NAME     = Path("T03_Entorno_edges.jsonl")  # plan de reproducción (giro + tramo)
+# Los ficheros de datos se guardan en datos/, junto a este script
+DATA_DIR = Path(__file__).resolve().parent / "datos"
+FILE_NAME           = DATA_DIR / "T03_Entorno.jsonl"  # persistencia línea-a-línea
+EDGES_FILE_NAME     = DATA_DIR / "T03_Entorno_edges.jsonl"  # plan de reproducción (giro + tramo)
 IR_OBS_THRESHOLD    = 120    # ≈ 15 cm obstáculo frontal
 IR_DIR_THRESHOLD    = 200    # umbral giro (bloqueo lateral)
 POS_EPS             = 5.0    # cm; radio máx. para considerar “ya visitado”
