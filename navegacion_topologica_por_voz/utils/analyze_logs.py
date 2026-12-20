@@ -80,7 +80,7 @@ def load_map_data(json_path: Optional[Path] = None) -> Optional[Dict]:
         # Buscar en ubicaciones comunes
         possible_paths = [
             Path('data/points.json'),
-            Path('PL5/data/points.json'),
+            Path('navegacion_topologica_por_voz/data/points.json'),
             Path('../data/points.json'),
         ]
         for path in possible_paths:
@@ -1159,7 +1159,7 @@ def find_csv_files(search_dirs: List[Path] = None) -> List[Path]:
     if search_dirs is None:
         search_dirs = [
             Path('logs'),
-            Path('PL5/logs'),
+            Path('navegacion_topologica_por_voz/logs'),
             Path('../logs'),
             Path('.'),
         ]
@@ -1187,7 +1187,7 @@ def display_file_menu(csv_files: List[Path]) -> List[int]:
     """
     if not csv_files:
         print("\n[ERROR] No se encontraron archivos CSV (velocities_*.csv)")
-        print("        Buscando en: logs/, PL5/logs/, ../logs/")
+        print("        Buscando en: logs/, navegacion_topologica_por_voz/logs/, ../logs/")
         return []
     
     print("\n" + "="*80)
@@ -1373,7 +1373,7 @@ def interactive_menu():
         print("\n[ERROR] No se encontraron archivos CSV.")
         print("        Asegúrate de tener archivos velocities_*.csv en:")
         print("        - logs/")
-        print("        - PL5/logs/")
+        print("        - navegacion_topologica_por_voz/logs/")
         return
     
     # Seleccionar archivos
