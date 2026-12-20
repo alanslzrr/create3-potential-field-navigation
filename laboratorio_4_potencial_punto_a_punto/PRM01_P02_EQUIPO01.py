@@ -26,7 +26,7 @@ Fecha de Finalización:
 Robot SDK:
     irobot-edu-sdk
 
-Para revisar el resto de los archivos consultar el siguiente repo: https://github.com/alanslzrr/robot_create_3/tree/main/PL4
+Para revisar el resto de los archivos consultar el siguiente repo: https://github.com/alanslzrr/robot_create_3/tree/main/laboratorio_4_potencial_punto_a_punto
 
 ===============================================================================
 OBJETIVO GENERAL

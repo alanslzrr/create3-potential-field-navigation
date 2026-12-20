@@ -38,7 +38,7 @@ de sus características de comportamiento.
 
 Este script constituye la primera parte de la práctica evaluada número 5,
 enfocada en establecer la base del sistema de navegación antes de incorporar
-evasión de obstáculos en la Parte 02. Partimos de nuestra PL4 donde desarrollamos
+evasión de obstáculos en la Parte 02. Partimos de nuestro Laboratorio 4 donde desarrollamos
 el sistema base de campos de potencial, y añadimos mejoras para cumplir los
 objetivos de las Actividades 01 y 02.
 
