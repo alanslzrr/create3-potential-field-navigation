@@ -51,7 +51,7 @@ pynput>=1.7.6
 customtkinter>=5.2.0
 
 # ============================================
-# Audio y Voz (OPCIONAL - Solo si usas robot_voice_control)
+# Audio y Voz (OPCIONAL - Solo para navegacion_topologica_por_voz/prototipo_realtime)
 # ============================================
 # IMPORTANTE: pyaudio requiere PortAudio instalado en el sistema
 # 

@@ -255,7 +255,7 @@ Dependencias ya existentes en el proyecto:
 ### Estructura de Archivos del Proyecto
 
 ```
-FinalPROYECT/
+navegacion_topologica_por_voz/
 ├── start_services.bat           # Script de inicio para Windows CMD
 ├── start_services.ps1           # Script de inicio para PowerShell
 ├── mcp_server.py                # Servidor MCP con transporte SSE (puerto 8001)

@@ -1,4 +1,4 @@
-# Proyecto Final - Navegación con Campos de Potencial y Waypoints
+# Navegación con Campos de Potencial, Waypoints y Grafo Topológico
 
 **Autor:** Alan Ariel Salazar
 **Fecha de Finalización:** 11 de noviembre de 2025  
@@ -34,11 +34,11 @@
 
 ## Introducción
 
-Este proyecto implementa un sistema completo de navegación autónoma para el robot iRobot Create 3 utilizando campos de potencial. Partimos de nuestra **Práctica 4 (PL4)**, donde desarrollamos la base del sistema de navegación con campos de potencial atractivo y repulsivo, y añadimos nuevas funcionalidades para cumplir los objetivos de las **Actividades 01 y 02**.
+Este proyecto implementa un sistema completo de navegación autónoma para el robot iRobot Create 3 utilizando campos de potencial. Partimos de nuestra **Práctica 4 (Laboratorio 4)**, donde desarrollamos la base del sistema de navegación con campos de potencial atractivo y repulsivo, y añadimos nuevas funcionalidades para cumplir los objetivos de las **Actividades 01 y 02**.
 
-### Mejoras respecto a PL4
+### Mejoras respecto al Laboratorio 4
 
-En este proyecto final, extendimos el sistema de PL4 con las siguientes mejoras:
+En este proyecto final, extendimos el sistema del Laboratorio 4 con las siguientes mejoras:
 
 - **Navegación Secuencial por Waypoints** - El robot ahora visita múltiples puntos intermedios en orden: `q_i → wp1 → wp2 → ... → q_f`, permitiendo navegación topológica mediante una carta de navegación con zonas de interés
 - **Configuración Visual de Rutas** - Herramienta gráfica interactiva (`visual_point_config.py`) para definir rutas completas con múltiples puntos de forma intuitiva
@@ -58,7 +58,7 @@ Los puntos de navegación que utilizamos provienen de un archivo Excel proporcio
 El proyecto está organizado en varias carpetas y archivos principales que cumplen funciones específicas:
 
 ```
-Proyecto Final/
+navegacion_topologica_por_voz/
 ├── PRM02_P01.py          # Script principal Parte 01 (potencial atractivo)
 ├── PRM02_P02_EQUIPO1.py          # Script principal Parte 02 (potencial combinado con waypoints)
 ├── PRM02_P02_EQUIPO1_grafos.py   # Variante Parte 02 con planificación sobre grafo topológico
@@ -83,8 +83,8 @@ Proyecto Final/
 │   └── points.json       # Puntos inicial, waypoints intermedios y final
 ├── images/               # Imágenes generadas por scripts de visualización
 ├── logs/                 # Archivos CSV con datos de telemetría
-├── calibracion.md        # Documentación de calibración del robot
-└── README.md             # Este archivo - Documentación completa
+├── docs/calibracion.md   # Documentación de calibración del robot
+└── docs/informe_tecnico.md # Este archivo - Documentación completa
 ```
 
 ---
@@ -1193,7 +1193,7 @@ La ejecución documentada en este análisis corresponde a nuestro **última prue
 
 #### Dashboard Completo de Navegación (Figure 1)
 
-![Dashboard Completo de Navegación](images/Figure_1.png)
+![Dashboard Completo de Navegación](../images/Figure_1.png)
 
 **Análisis de la Figura 1 - Dashboard de 9 Gráficos:**
 
@@ -1225,7 +1225,7 @@ Esta visualización proporciona una vista panorámica completa del comportamient
 
 #### Dashboard de Métricas Detalladas (Figure 2)
 
-![Dashboard de Métricas Detalladas](images/Figure_2.png)
+![Dashboard de Métricas Detalladas](../images/Figure_2.png)
 
 **Análisis de la Figura 2 - Dashboard de 6 Gráficos:**
 
