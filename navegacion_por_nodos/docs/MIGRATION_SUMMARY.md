@@ -1,8 +1,8 @@
-# ✅ Resumen de Migración PL4 → Proyecto_Final
+# ✅ Resumen de Migración Laboratorio 4 → navegacion_por_nodos
 
 ## Estado: MIGRACIÓN COMPLETA ✅
 
-Todas las funcionalidades de PL4 han sido migradas exitosamente a Proyecto_Final.
+Todas las funcionalidades del Laboratorio 4 han sido migradas exitosamente a navegacion_por_nodos.
 
 ---
 
@@ -12,12 +12,12 @@ Todas las funcionalidades de PL4 han sido migradas exitosamente a Proyecto_Final
 
 | Módulo | Estado | Ubicación |
 |--------|--------|-----------|
-| `potential_config.py` | ✅ Completo | `Proyecto_Final/core/potential_config.py` |
-| `potential_fields.py` | ✅ Completo | `Proyecto_Final/core/potential_fields.py` |
-| `potential_nav.py` | ✅ Completo | `Proyecto_Final/core/potential_nav.py` |
-| `potential_safety.py` | ✅ Completo | `Proyecto_Final/core/potential_safety.py` |
-| `potential_sensor_logger.py` | ✅ Completo | `Proyecto_Final/core/potential_sensor_logger.py` |
-| `potential_velocity_logger.py` | ✅ Completo | `Proyecto_Final/core/potential_velocity_logger.py` |
+| `potential_config.py` | ✅ Completo | `navegacion_por_nodos/core/potential_config.py` |
+| `potential_fields.py` | ✅ Completo | `navegacion_por_nodos/core/potential_fields.py` |
+| `potential_nav.py` | ✅ Completo | `navegacion_por_nodos/core/potential_nav.py` |
+| `potential_safety.py` | ✅ Completo | `navegacion_por_nodos/core/potential_safety.py` |
+| `potential_sensor_logger.py` | ✅ Completo | `navegacion_por_nodos/core/potential_sensor_logger.py` |
+| `potential_velocity_logger.py` | ✅ Completo | `navegacion_por_nodos/core/potential_velocity_logger.py` |
 
 ### 2. Funcionalidades Implementadas ✅
 
@@ -181,7 +181,7 @@ potential_nav:
 
 **La migración está COMPLETA y LISTA PARA USAR.**
 
-Todas las funcionalidades de PL4 han sido migradas exitosamente:
+Todas las funcionalidades del Laboratorio 4 han sido migradas exitosamente:
 - ✅ Navegación con campos de potencial atractivo (4 tipos)
 - ✅ Evasión de obstáculos con campos repulsivos
 - ✅ Detección de gaps navegables

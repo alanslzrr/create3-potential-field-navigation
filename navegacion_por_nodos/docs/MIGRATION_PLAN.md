@@ -1,11 +1,11 @@
-# Plan de Migración PL4 → Proyecto_Final
+# Plan de Migración Laboratorio 4 → navegacion_por_nodos
 
 ## Estado Actual de la Migración
 
 ### ✅ Completado
 
 1. **Módulos Core Migrados:**
-   - ✅ `core/potential_config.py` - Configuración adaptada desde PL4 con soporte YAML
+   - ✅ `core/potential_config.py` - Configuración adaptada desde el Laboratorio 4 con soporte YAML
    - ✅ `core/potential_fields.py` - Funciones de potencial completas (atractivo + repulsivo)
    - ✅ `core/potential_nav.py` - Navegador principal `CombinedPotentialNavigator`
    - ✅ `core/potential_safety.py` - Funciones de seguridad adaptadas
@@ -23,7 +23,7 @@
 
 ### 🔍 Verificaciones Necesarias
 
-#### 1. Funcionalidades de PL4 que deben estar presentes:
+#### 1. Funcionalidades del Laboratorio 4 que deben estar presentes:
 
 **A. Campos de Potencial Atractivo:**
 - ✅ Linear: `F = k * d`
@@ -163,7 +163,7 @@ potential_nav:
 
 1. Ejecutar pruebas funcionales con el robot físico
 2. Verificar que los logs se generan correctamente
-3. Comparar comportamiento con PL4 original
+3. Comparar comportamiento con el Laboratorio 4 original
 4. Ajustar parámetros si es necesario según resultados
 
 
