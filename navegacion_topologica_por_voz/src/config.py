@@ -1,5 +1,5 @@
 """
-Módulo de configuración centralizada para PL4 - Navegación con Campos de Potencial
+Módulo de configuración centralizada para Laboratorio 4 - Navegación con Campos de Potencial
 
 ===============================================================================
 INFORMACIÓN DEL PROYECTO

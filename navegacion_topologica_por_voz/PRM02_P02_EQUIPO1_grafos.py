@@ -26,7 +26,7 @@ Fecha de Finalización:
 Robot SDK:
     irobot-edu-sdk
 
-Para revisar el resto de los archivos consultar el siguiente repo: https://github.com/alanslzrr/robot_create_3/tree/main/PL5
+Para revisar el resto de los archivos consultar el siguiente repo: https://github.com/alanslzrr/robot_create_3/tree/main/navegacion_topologica_por_voz
 ===============================================================================
 OBJETIVO GENERAL
 ===============================================================================
@@ -39,7 +39,7 @@ mediante sensores infrarrojos en tiempo real.
 Este script extiende la funcionalidad de la Parte 01 incorporando evasión
 inteligente de obstáculos mediante fuerzas repulsivas calculadas a partir de
 las lecturas de los siete sensores IR del robot, logrando una navegación más
-robusta y segura en entornos con obstáculos. Partimos de nuestra PL4 donde
+robusta y segura en entornos con obstáculos. Partimos de nuestro Laboratorio 4 donde
 desarrollamos el sistema base de campos de potencial combinados, y añadimos
 navegación topológica mediante waypoints secuenciales para cumplir los objetivos
 de las Actividades 01 y 02.
