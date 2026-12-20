@@ -33,11 +33,11 @@
 
 ## Introducción
 
-Este proyecto implementa un sistema completo de navegación autónoma para el robot iRobot Create 3 utilizando campos de potencial. Partimos de nuestra **Práctica 4 (PL4)**, donde desarrollamos la base del sistema de navegación con campos de potencial atractivo y repulsivo, y añadimos nuevas funcionalidades para cumplir los objetivos de las **Actividades 01 y 02**.
+Este proyecto implementa un sistema completo de navegación autónoma para el robot iRobot Create 3 utilizando campos de potencial. Partimos de nuestra **Práctica 4 (Laboratorio 4)**, donde desarrollamos la base del sistema de navegación con campos de potencial atractivo y repulsivo, y añadimos nuevas funcionalidades para cumplir los objetivos de las **Actividades 01 y 02**.
 
-### Mejoras respecto a PL4
+### Mejoras respecto al Laboratorio 4
 
-En esta práctica (PL5), extendimos el sistema de PL4 con las siguientes mejoras:
+En esta práctica (Laboratorio 5), extendimos el sistema del Laboratorio 4 con las siguientes mejoras:
 
 - **Navegación Secuencial por Waypoints** - El robot ahora visita múltiples puntos intermedios en orden: `q_i → wp1 → wp2 → ... → q_f`, permitiendo navegación topológica mediante una carta de navegación con zonas de interés
 - **Configuración Visual de Rutas** - Herramienta gráfica interactiva (`visual_point_config.py`) para definir rutas completas con múltiples puntos de forma intuitiva
@@ -57,9 +57,9 @@ Los puntos de navegación que utilizamos provienen de un archivo Excel proporcio
 El proyecto está organizado en varias carpetas y archivos principales que cumplen funciones específicas:
 
 ```
-PL5/
-├── PRM01_P01.py          # Script principal Parte 01 (potencial atractivo)
-├── PRM01_P02.py          # Script principal Parte 02 (potencial combinado con waypoints)
+laboratorio_5_campos_de_potencial/
+├── PRM02_P01.py          # Script principal Parte 01 (potencial atractivo)
+├── PRM02_P02_EQUIPO1.py          # Script principal Parte 02 (potencial combinado con waypoints)
 ├── src/                  # Módulos principales del sistema
 │   ├── config.py         # Configuración centralizada de parámetros
 │   ├── potential_fields.py  # Implementación de funciones de potencial
@@ -76,8 +76,8 @@ PL5/
 │   └── points.json       # Puntos inicial, waypoints intermedios y final
 ├── images/               # Imágenes generadas por scripts de visualización
 ├── logs/                 # Archivos CSV con datos de telemetría
-├── calibracion.md        # Documentación de calibración del robot
-└── README.md             # Este archivo - Documentación completa
+├── docs/calibracion.md   # Documentación de calibración del robot
+└── docs/informe_tecnico.md # Este archivo - Documentación completa
 ```
 
 ---
@@ -206,7 +206,7 @@ El robot ejecuta la siguiente secuencia:
 
 ## Parte 01 - Campo de Potencial Atractivo
 
-En `PRM01_P01.py` implementamos la navegación básica utilizando únicamente un campo de potencial atractivo. Este campo genera una fuerza que atrae al robot hacia la posición objetivo, calculando en cada iteración las velocidades de las ruedas necesarias para avanzar en esa dirección.
+En `PRM02_P01.py` implementamos la navegación básica utilizando únicamente un campo de potencial atractivo. Este campo genera una fuerza que atrae al robot hacia la posición objetivo, calculando en cada iteración las velocidades de las ruedas necesarias para avanzar en esa dirección.
 
 El script integra varios módulos del sistema:
 - **potential_fields.py**: Contiene las cuatro funciones de potencial implementadas
@@ -220,7 +220,7 @@ Para ejecutar este script necesitamos primero configurar los puntos de navegaci�
 
 ## Parte 02 - Campo de Potencial Combinado
 
-En `PRM01_P02.py` extendimos la funcionalidad anterior para incluir un campo de potencial repulsivo que evita obstáculos. Esta implementación combina el campo atractivo hacia la meta con fuerzas repulsivas calculadas a partir de las lecturas de los siete sensores infrarrojos del robot.
+En `PRM02_P02_EQUIPO1.py` extendimos la funcionalidad anterior para incluir un campo de potencial repulsivo que evita obstáculos. Esta implementación combina el campo atractivo hacia la meta con fuerzas repulsivas calculadas a partir de las lecturas de los siete sensores infrarrojos del robot.
 
 ### Navegación Secuencial por Waypoints
 
@@ -856,10 +856,10 @@ El formato JSON es simple y permite definir el punto inicial (`q_i`), múltiples
 ### Ejecución de la Parte 01
 
 ```bash
-python PRM01_P01.py --potential linear
-python PRM01_P01.py --potential quadratic
-python PRM01_P01.py --potential conic
-python PRM01_P01.py --potential exponential
+python PRM02_P01.py --potential linear
+python PRM02_P01.py --potential quadratic
+python PRM02_P01.py --potential conic
+python PRM02_P01.py --potential exponential
 ```
 
 ### Ejecución de la Parte 02
@@ -868,18 +868,18 @@ python PRM01_P01.py --potential exponential
 
 ```bash
 # Con potencial cónico (recomendado para waypoints)
-python PRM01_P02.py --potential conic
+python PRM02_P02_EQUIPO1.py --potential conic
 
 # Con otros tipos de potencial
-python PRM01_P02.py --potential linear
-python PRM01_P02.py --potential quadratic
-python PRM01_P02.py --potential exponential
+python PRM02_P02_EQUIPO1.py --potential linear
+python PRM02_P02_EQUIPO1.py --potential quadratic
+python PRM02_P02_EQUIPO1.py --potential exponential
 
 # Ajustando parámetros repulsivos
-python PRM01_P02.py --potential conic --k-rep 500 --d-influence 80
+python PRM02_P02_EQUIPO1.py --potential conic --k-rep 500 --d-influence 80
 
 # Con modo debug para ver detalles
-python PRM01_P02.py --potential conic --debug
+python PRM02_P02_EQUIPO1.py --potential conic --debug
 ```
 
 **Información mostrada al inicio:**
@@ -1039,7 +1039,7 @@ La ejecución documentada en este análisis corresponde a nuestro **última prue
 
 #### Dashboard Completo de Navegación (Figure 1)
 
-![Dashboard Completo de Navegación](images/Figure_1.png)
+![Dashboard Completo de Navegación](../images/Figure_1.png)
 
 **Análisis de la Figura 1 - Dashboard de 9 Gráficos:**
 
@@ -1071,7 +1071,7 @@ Esta visualización proporciona una vista panorámica completa del comportamient
 
 #### Dashboard de Métricas Detalladas (Figure 2)
 
-![Dashboard de Métricas Detalladas](images/Figure_2.png)
+![Dashboard de Métricas Detalladas](../images/Figure_2.png)
 
 **Análisis de la Figura 2 - Dashboard de 6 Gráficos:**
 

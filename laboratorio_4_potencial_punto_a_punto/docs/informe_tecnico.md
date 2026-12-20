@@ -40,9 +40,9 @@ El proyecto se desarrolló en dos partes principales, cada una implementada en u
 El proyecto está organizado en varias carpetas y archivos principales que cumplen funciones específicas:
 
 ```
-PL4/
+laboratorio_4_potencial_punto_a_punto/
 ├── PRM01_P01.py          # Script principal Parte 01 (potencial atractivo)
-├── PRM01_P02.py          # Script principal Parte 02 (potencial combinado)
+├── PRM01_P02_EQUIPO01.py          # Script principal Parte 02 (potencial combinado)
 ├── src/                  # Módulos principales del sistema
 │   ├── config.py         # Configuración centralizada de parámetros
 │   ├── potential_fields.py  # Implementación de funciones de potencial
@@ -56,6 +56,7 @@ PL4/
 │   └── visualize_safety.py  # Generación de gráficos del sistema de seguridad
 ├── data/                 # Archivos de datos
 │   └── points.json       # Puntos inicial y final de navegación
+├── docs/                 # Este informe (informe_tecnico.md) y calibracion.md
 ├── images/               # Imágenes generadas por scripts de visualización
 └── logs/                 # Archivos CSV con datos de telemetría
 ```
@@ -76,7 +77,7 @@ Para ejecutar este script necesitamos primero configurar los puntos de navegaci�
 
 ## Parte 02 - Campo de Potencial Combinado
 
-En `PRM01_P02.py` extendimos la funcionalidad anterior para incluir un campo de potencial repulsivo que evita obstáculos. Esta implementación combina el campo atractivo hacia la meta con fuerzas repulsivas calculadas a partir de las lecturas de los siete sensores infrarrojos del robot.
+En `PRM01_P02_EQUIPO01.py` extendimos la funcionalidad anterior para incluir un campo de potencial repulsivo que evita obstáculos. Esta implementación combina el campo atractivo hacia la meta con fuerzas repulsivas calculadas a partir de las lecturas de los siete sensores infrarrojos del robot.
 
 La diferencia principal es que ahora utilizamos `combined_potential_speeds()` en lugar de `attractive_wheel_speeds()`. Esta función:
 - Lee continuamente los siete sensores infrarrojos del robot
@@ -698,8 +699,8 @@ python PRM01_P01.py --potential exponential
 ### Ejecución de la Parte 02
 
 ```bash
-python PRM01_P02.py --potential conic
-python PRM01_P02.py --potential conic --k-rep 500 --d-influence 80
+python PRM01_P02_EQUIPO01.py --potential conic
+python PRM01_P02_EQUIPO01.py --potential conic --k-rep 500 --d-influence 80
 ```
 
 ### Opciones Adicionales
