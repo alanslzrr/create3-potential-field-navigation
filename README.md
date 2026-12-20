@@ -167,17 +167,17 @@ $$tol = \min\!\left(5 + 0{,}2 \cdot \frac{d_{inicio}}{100},\ 8\right)\ \text{cm}
 
 ## 3. Ejecuciones registradas el 13 de noviembre de 2025
 
-La carpeta [`laboratorio_5_campos_de_potencial/logs/`](laboratorio_5_campos_de_potencial/logs/) contiene los registros CSV que `VelocityLogger` escribió durante las pruebas del Laboratorio 5 con el potencial combinado. Cada fila guarda la marca de tiempo, el tiempo transcurrido, la pose (`x_cm`, `y_cm`, `theta_deg`), la distancia al objetivo activo, las velocidades de rueda, lineal y angular, el error angular, las componentes de la fuerza repulsiva y el número de obstáculos detectados. Las ejecuciones del 13 de noviembre de 2025 son siete, cinco con potencial cónico y dos con potencial cuadrático. La tabla siguiente se ha calculado directamente a partir de esos ficheros:
+La carpeta [`laboratorio_5_campos_de_potencial/logs/`](laboratorio_5_campos_de_potencial/logs/) contiene los registros CSV que `VelocityLogger` escribió durante las pruebas del Laboratorio 5 con el potencial combinado. Cada fila guarda la marca de tiempo, el tiempo transcurrido, la pose (`x_cm`, `y_cm`, `theta_deg`), la distancia al objetivo activo, las velocidades de rueda, lineal y angular, el error angular, las componentes de la fuerza repulsiva y el número de obstáculos detectados. Las ejecuciones del 13 de noviembre de 2025 son siete, cinco con potencial cónico y dos con potencial cuadrático. La tabla siguiente se ha calculado directamente a partir de esos ficheros; la duración es la diferencia entre el primer y el último valor de `elapsed_s`, como en `utils/analyze_logs.py`:
 
 | Fichero | Potencial | Muestras | Duración (s) | Velocidad lineal máxima (cm/s) | Muestras con obstáculos | Distancia final al objetivo activo (cm) |
 |---|---|---|---|---|---|---|
-| `velocities_conic_combined_20251113_155954.csv` | Cónico | 397 | 168,6 | 14,92 | 22 | 5,48 |
-| `velocities_conic_combined_20251113_163008.csv` | Cónico | 483 | 192,0 | 14,43 | 47 | 6,07 |
-| `velocities_conic_combined_20251113_164607.csv` | Cónico | 556 | 239,0 | 8,81 | 289 | 36,49 |
-| `velocities_conic_combined_20251113_165346.csv` | Cónico | 408 | 166,7 | 15,50 | 3 | 5,74 |
-| `velocities_conic_combined_20251113_171126.csv` | Cónico | 535 | 222,4 | 19,96 | 166 | 6,54 |
-| `velocities_quadratic_combined_20251113_172239.csv` | Cuadrático | 470 | 227,7 | 23,00 | 109 | 7,44 |
-| `velocities_quadratic_combined_20251113_173725.csv` | Cuadrático | 417 | 202,9 | 24,50 | 71 | 6,01 |
+| `velocities_conic_combined_20251113_155954.csv` | Cónico | 397 | 168,3 | 14,92 | 22 | 5,48 |
+| `velocities_conic_combined_20251113_163008.csv` | Cónico | 483 | 191,7 | 14,43 | 47 | 6,07 |
+| `velocities_conic_combined_20251113_164607.csv` | Cónico | 556 | 238,7 | 8,81 | 289 | 36,49 |
+| `velocities_conic_combined_20251113_165346.csv` | Cónico | 408 | 166,4 | 15,50 | 3 | 5,74 |
+| `velocities_conic_combined_20251113_171126.csv` | Cónico | 535 | 222,1 | 19,96 | 166 | 6,54 |
+| `velocities_quadratic_combined_20251113_172239.csv` | Cuadrático | 470 | 227,5 | 23,00 | 109 | 7,44 |
+| `velocities_quadratic_combined_20251113_173725.csv` | Cuadrático | 417 | 202,6 | 24,50 | 71 | 6,01 |
 
 En seis de las siete ejecuciones la distancia al objetivo presenta cinco saltos ascendentes de más de 20 cm entre muestras consecutivas, cada uno precedido de una distancia de entre 5 y 8 cm; corresponden a cambios de objetivo al alcanzar un waypoint. En esas seis ejecuciones el registro termina con el robot a menos de 8 cm del objetivo activo. La ejecución `164607` no presenta ningún cambio de objetivo y termina a 36,49 cm del objetivo activo. El informe técnico del laboratorio ([`docs/informe_tecnico.md`](laboratorio_5_campos_de_potencial/docs/informe_tecnico.md)) analiza en detalle la ejecución `173725` con los paneles de `images/Figure_1.png` y `images/Figure_2.png`. Los registros pueden analizarse con `utils/analyze_logs.py` (apartado 10).
 
