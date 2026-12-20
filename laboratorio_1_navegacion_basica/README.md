@@ -23,4 +23,4 @@ python Parte_A.py
 
 ## Relación con el resto del trabajo
 
-Los patrones de conexión, señalización y salida del dock de este laboratorio se reutilizan en todos los laboratorios posteriores y en la secuencia de desacoplamiento de `navegacion_por_nodos/core/undock.py`.
+La conexión por Bluetooth, la estructura de eventos del SDK y la señalización con luces y sonido introducidas en este laboratorio se mantienen en los laboratorios posteriores.
