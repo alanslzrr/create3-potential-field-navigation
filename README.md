@@ -1,6 +1,10 @@
 # iRobot Create 3 — Navegación por campos de potencial
 
-Este repositorio reúne el trabajo de la asignatura Robots Autónomos realizado con un robot iRobot Create 3 programado en Python mediante `irobot-edu-sdk`. El núcleo del trabajo es un algoritmo de navegación reactiva por campos de potencial: un potencial atractivo conduce al robot hacia su objetivo y un potencial repulsivo, calculado a partir de los siete sensores infrarrojos de proximidad, lo aparta de los obstáculos. El algoritmo se desarrolló en el Laboratorio 4, se completó con navegación por waypoints en el Laboratorio 5 y se integró en la entrega final con planificación de rutas sobre un grafo topológico y control por voz.
+Este repositorio reúne el sistema de navegación autónoma sobre un robot **iRobot Create 3** programado en Python mediante el módulo oficial [`irobot-edu-python-sdk`](https://github.com/iRobotEducation/irobot-edu-python-sdk) de **iRobot Education**. El núcleo del trabajo es un algoritmo de navegación reactiva por campos de potencial: un potencial atractivo conduce al robot hacia su objetivo y un potencial repulsivo, calculado a partir de los siete sensores infrarrojos de proximidad, lo aparta de los obstáculos. El controlador se acopla en la arquitectura unificada final con planificación de rutas mediante Dijkstra sobre un grafo topológico y control por voz a través de MCP.
+
+> **Artículo técnico / Technical Paper (8 de diciembre de 2025):**
+> - **Español:** [`docs/paper_es.pdf`](docs/paper_es.pdf) — *Navegación autónoma híbrida sobre iRobot Create 3: campos de potencial calibrados, planificación topológica con Dijkstra y control por voz mediante MCP*
+> - **English:** [`docs/paper_en.pdf`](docs/paper_en.pdf) — *Hybrid Autonomous Navigation on iRobot Create 3: Calibrated Potential Fields, Dijkstra Topological Planning, and Voice Control via MCP*
 
 La implementación de referencia del algoritmo está en [`laboratorio_5_campos_de_potencial/src/potential_fields.py`](laboratorio_5_campos_de_potencial/src/potential_fields.py) y sus parámetros en [`laboratorio_5_campos_de_potencial/src/config.py`](laboratorio_5_campos_de_potencial/src/config.py). Todas las cifras de este documento proceden de esos ficheros, del resto del código o de los registros incluidos en el repositorio.
 
@@ -239,6 +243,7 @@ La carpeta `prototipo_realtime/` conserva un prototipo anterior que conecta dire
 | [`laboratorio_5_campos_de_potencial/`](laboratorio_5_campos_de_potencial/) | Implementación de referencia del algoritmo, waypoints, registros del 13 de noviembre de 2025 y herramientas de análisis. |
 | [`navegacion_por_nodos/`](navegacion_por_nodos/) | Mapeo por teleoperación, navegación Bug2 entre nodos, interfaz Tkinter y telemetría. |
 | [`navegacion_topologica_por_voz/`](navegacion_topologica_por_voz/) | Entrega final: campos de potencial, grafo con Dijkstra, servidor MCP, puente de voz e interfaz web. |
+| [`docs/`](docs/) | Artículo técnico formal en español ([`paper_es.pdf`](docs/paper_es.pdf)) e inglés ([`paper_en.pdf`](docs/paper_en.pdf)). |
 | [`calibracion/`](calibracion/) | Datos de calibración de los siete sensores IR. |
 | [`ejemplos_sdk/`](ejemplos_sdk/) | Ejemplos básicos del SDK y referencia de comandos del Create 3. |
 | `requirements.txt` | Dependencias de Python del repositorio completo. |
@@ -327,10 +332,9 @@ Con `CONNECT_ROBOT=false`, `mcp_server.py` arranca sin conectarse al robot. La n
 python PRM02_P02_EQUIPO1_grafos.py --origin-node 5 --dest-node 4 --potential conic
 ```
 
-## 11. Autoría y contexto académico
+## 11. Plataforma de hardware, créditos y contexto académico
 
-- Autores: Alan Ariel Salazar y Yago Ramos Sánchez.
-- Asignatura: Robots Autónomos, 3.º del Grado en Ingeniería en Sistemas Inteligentes.
-- Institución: Universidad Intercontinental de la Empresa (UIE).
-- Profesor: Eladio Dapena.
-- Periodo: octubre a noviembre de 2025.
+- **SDK oficial utilizado:** toda la comunicación Bluetooth Low Energy, lectura de odometría, sensores infrarrojos y control diferencial del robot se apoya en el módulo oficial de **iRobot Education**, [`iRobotEducation/irobot-edu-python-sdk`](https://github.com/iRobotEducation/irobot-edu-python-sdk) para **iRobot Create 3**.
+- **Documentación académica:** [`docs/paper_es.pdf`](docs/paper_es.pdf) (ES) · [`docs/paper_en.pdf`](docs/paper_en.pdf) (EN).
+- **Autor del artículo técnico:** Alan Ariel Salazar (Grado en Ingeniería en Sistemas Inteligentes, Universidad Intercontinental de la Empresa — UIE).
+- **Periodo experimental:** octubre a diciembre de 2025.
