@@ -132,6 +132,14 @@ def print_table():
         )
     print(f"\nSamples: {total}. Largest goal disagreement: {worst:.1f} cm.")
 
+    run = load_run(PROFILE_RUN)
+    hit = run[run.num_obstacles > 0]
+    print(
+        f"{PROFILE_RUN}: {len(hit)} samples with detections, "
+        f"{(hit.force >= SATURATION_FORCE).mean():.0%} with the repulsive weight at its cap, "
+        f"{(hit.v_linear < 5).mean():.0%} below 5 cm/s."
+    )
+
 
 def plot_trajectories(output):
     planned = np.vstack([START, CIRCUIT])
