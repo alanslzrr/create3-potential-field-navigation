@@ -27,7 +27,7 @@ This repository contains an indoor navigation system for the iRobot Create 3, a 
 
 The table covers every waypoint run in [`laboratorio_5_campos_de_potencial/logs/`](laboratorio_5_campos_de_potencial/logs/). All values are computed from the CSV files by `python docs/figures/plot_logged_runs.py`.
 
-| Run (2025) | Attractive potential | Duration (s) | Path (m) | Peak speed (cm/s) | Samples with IR detections | Intermediate goals reached | Final distance to active goal (cm) |
+| Run (2025) | Attractive potential | Duration (s) | Path (m) | Peak commanded speed (cm/s) | Samples with IR detections | Intermediate goals reached | Final distance to active goal (cm) |
 |---|---|---:|---:|---:|---:|---:|---:|
 | 11 Nov, 17:32 | Conic | 33.4 | 2.85 | 17.27 | 6 of 77 (7.8%) | 1 of 5 | 72.2 |
 | 11 Nov, 17:41 | Conic | 141.5 | 12.51 | 23.09 | 33 of 277 (11.9%) | 5 of 5 | 10.4 |
@@ -45,7 +45,7 @@ The table covers every waypoint run in [`laboratorio_5_campos_de_potencial/logs/
 - The 17:41 run of 11 November changed goals at 10.3 to 11.3 cm, which indicates a larger arrival tolerance than that of the versioned code (5 to 8 cm).
 - None of the nine logs contains a negative wheel speed: turns were commanded as arcs and not as pivots in place.
 - The mean interval between samples was 0.40 to 0.51 s, compared with a configured control period of 0.05 s. The effective control rate over Bluetooth was therefore 2.0 to 2.5 Hz.
-- The runs do not establish which attractive potential is faster. With obstacles, the conic run took 222.1 s and the two quadratic runs 227.5 s and 202.6 s, and the number and location of the detections differed between them.
+- The runs do not establish which attractive potential is faster. With obstacles, the conic run took 222.1 s and the two quadratic runs 227.5 s and 202.6 s, and the number and location of the detections differed between them. The 8.8% reduction reported in the paper compares the 17:11 conic run with the 17:37 quadratic run only.
 
 ![Repulsive force magnitude, commanded linear speed and distance to the active goal over time in the conic run of 17:11, with the intervals of IR detection shaded](docs/figures/force_profile_20251113.png)
 
@@ -214,7 +214,8 @@ CONNECT_ROBOT=false python mcp_server.py
 The scripts connect over Bluetooth to the robot name in `BLUETOOTH_NAME` (`C3_UIEC_Grupo1`); `--robot` selects another one. They use relative paths and must be run from their own folder.
 
 ```bash
-# Waypoint navigation; the route is read from data/points.json
+# Waypoint navigation; the route is read from data/points.json, which holds a
+# five-goal corridor route and not the circuit of the results table
 cd laboratorio_5_campos_de_potencial
 python PRM02_P02_EQUIPO1.py --potential conic --robot "ROBOT_NAME"
 
@@ -238,10 +239,10 @@ The voice layer runs as two processes, `python mcp_server.py` and `python robot_
 
 - Localisation relies on wheel odometry alone, and its drift is not corrected.
 - The number of runs is small and obstacle positions were not recorded, so the logs support a description of behaviour and not a statistical comparison.
-- The rules for goals next to walls were added after the logged runs. The repository contains no logs of the final version, and missions started through MCP do not write CSV logs.
+- The rules for goals next to walls were added after the logged runs. The repository contains no logs of the final version, and missions started through MCP do not write CSV logs. Those missions use the linear attractive potential, which none of the logged runs covers.
 - The repulsive force is discontinuous: it falls to 0 as the clearance approaches 20 cm from below and is 188.7 at 20 cm.
 - The robot radius is subtracted from a distance already calibrated from the robot edge. Obstacles within about 18 cm of the edge therefore produce the maximum per-sensor force.
-- `robot_bridge.py` uses the model `gpt-4o-realtime-preview-2024-12-17` and the interface `OpenAI-Beta: realtime=v1`, which [OpenAI shut down](https://developers.openai.com/api/docs/deprecations) on 7 and 12 May 2026. It also reads a connection attribute (`closed`) that `websockets` 14 and later do not provide.
+- `robot_bridge.py` uses the model `gpt-4o-realtime-preview-2024-12-17` and the interface `OpenAI-Beta: realtime=v1`, which [OpenAI shut down](https://developers.openai.com/api/docs/deprecations) on 7 and 12 May 2026. It also reads a connection attribute (`closed`) that `websockets` 14 and later do not provide and passes an argument (`additional_headers`) that version 13.1 rejects, so pinning an earlier version is not sufficient.
 - The position reported by `get_robot_status` is always zero, because it is not updated during navigation.
 - Nodes 24 to 30 of the building map have no edges and cannot be reached.
 
