@@ -1,5 +1,7 @@
 # iRobot Create 3 — Navegación por campos de potencial
 
+[English](README.md) | **Español**
+
 Este repositorio reúne el sistema de navegación autónoma sobre un robot **iRobot Create 3** programado en Python mediante el módulo oficial [`irobot-edu-python-sdk`](https://github.com/iRobotEducation/irobot-edu-python-sdk) de **iRobot Education**. El núcleo del trabajo es un algoritmo de navegación reactiva por campos de potencial: un potencial atractivo conduce al robot hacia su objetivo y un potencial repulsivo, calculado a partir de los siete sensores infrarrojos de proximidad, lo aparta de los obstáculos. El controlador se acopla en la arquitectura unificada final con planificación de rutas mediante Dijkstra sobre un grafo topológico y control por voz a través de MCP.
 
 > **Artículo técnico / Technical Paper (8 de diciembre de 2025):**
@@ -20,7 +22,7 @@ La implementación de referencia del algoritmo está en [`laboratorio_5_campos_d
 8. [Estructura del repositorio](#8-estructura-del-repositorio)
 9. [Requisitos e instalación](#9-requisitos-e-instalación)
 10. [Ejecución](#10-ejecución)
-11. [Autoría y contexto académico](#11-autoría-y-contexto-académico)
+11. [Plataforma de hardware, créditos y contexto académico](#11-plataforma-de-hardware-créditos-y-contexto-académico)
 
 ## 1. El robot y sus siete sensores IR
 
@@ -183,7 +185,11 @@ La carpeta [`laboratorio_5_campos_de_potencial/logs/`](laboratorio_5_campos_de_p
 | `velocities_quadratic_combined_20251113_172239.csv` | Cuadrático | 470 | 227,5 | 23,00 | 109 | 7,44 |
 | `velocities_quadratic_combined_20251113_173725.csv` | Cuadrático | 417 | 202,6 | 24,50 | 71 | 6,01 |
 
-En seis de las siete ejecuciones la distancia al objetivo presenta cinco saltos ascendentes de más de 20 cm entre muestras consecutivas, cada uno precedido de una distancia de entre 5 y 8 cm; corresponden a cambios de objetivo al alcanzar un waypoint. En esas seis ejecuciones el registro termina con el robot a menos de 8 cm del objetivo activo. La ejecución `164607` no presenta ningún cambio de objetivo y termina a 36,49 cm del objetivo activo. El informe técnico del laboratorio ([`docs/informe_tecnico.md`](laboratorio_5_campos_de_potencial/docs/informe_tecnico.md)) analiza en detalle la ejecución `173725` con los paneles de `images/Figure_1.png` y `images/Figure_2.png`. Los registros pueden analizarse con `utils/analyze_logs.py` (apartado 10).
+En seis de las siete ejecuciones la distancia al objetivo presenta cinco saltos ascendentes de más de 20 cm entre muestras consecutivas, cada uno precedido de una distancia registrada de entre 5,6 y 7,1 cm, salvo los dos primeros de la ejecución `155954` (9,6 y 17,6 cm); corresponden a cambios de objetivo al alcanzar un waypoint. En esas seis ejecuciones el registro termina con el robot a menos de 8 cm del objetivo activo. La ejecución `164607` no presenta ningún cambio de objetivo: el robot rodeó el primer waypoint sin acercarse a menos de 13,4 cm y el registro termina a 36,49 cm de él. El informe técnico del laboratorio ([`docs/informe_tecnico.md`](laboratorio_5_campos_de_potencial/docs/informe_tecnico.md)) analiza en detalle la ejecución `173725` con los paneles de `images/Figure_1.png` y `images/Figure_2.png`. Los registros pueden analizarse con `utils/analyze_logs.py` (apartado 10).
+
+![Cuatro trayectorias registradas el 13 de noviembre de 2025 sobre el circuito de seis objetivos: cónica casi sin detecciones IR, cónica con obstáculos, cuadrática con obstáculos y cónica que no alcanza el primer waypoint](docs/figures/trajectories_20251113.png)
+
+*Trayectorias de cuatro de las ejecuciones. La línea azul es la odometría registrada; los puntos naranjas, las muestras con alguna detección IR; la línea discontinua, los segmentos rectos entre objetivos (11,73 m). La figura se genera a partir de los CSV con [`docs/figures/plot_logged_runs.py`](docs/figures/plot_logged_runs.py).*
 
 ## 4. Progresión de los laboratorios hacia la entrega final
 
@@ -219,7 +225,7 @@ Las lecturas IR se filtran con un filtro IIR de coeficiente `iir_alpha` = 0,20 y
 
 ## 6. Planificación de rutas con Dijkstra sobre un grafo topológico
 
-En la entrega final el entorno se describe como un grafo ponderado y no dirigido ([`navegacion_topologica_por_voz/grafos/grafo.json`](navegacion_topologica_por_voz/grafos/grafo.json)) con 31 nodos con nombre (por ejemplo `inicio`, `impresora_3d`, `mesa_profesor`, `aula_307` o `fin_pasillo`), sus coordenadas $(x, y, \theta)$ y 33 aristas con peso. `grafos/prueba.py` carga el grafo y calcula el camino mínimo con el algoritmo de Dijkstra (`Camino_Minimo_Dijkstra`, con cola de prioridad). `PRM02_P02_EQUIPO1_grafos.py --origin-node A --dest-node B` convierte el camino en un fichero `data/points.json` (nodo de origen como $q_i$, nodos intermedios como waypoints y nodo de destino como $q_f$) y lo recorre con el navegador por campos de potencial. `grafos/visualize.py` es un editor gráfico del grafo. El Laboratorio 5 contiene una versión anterior de estas herramientas con un grafo de ejemplo de 14 nodos.
+En la entrega final el entorno se describe como un grafo ponderado y no dirigido ([`navegacion_topologica_por_voz/grafos/grafo.json`](navegacion_topologica_por_voz/grafos/grafo.json)) con 31 nodos con nombre (por ejemplo `inicio`, `impresora_3d`, `mesa_profesor`, `ascensor` o `puerta_cambio_ala`), sus coordenadas $(x, y, \theta)$ y 32 aristas con peso (33 entradas en el fichero, con la arista 19-21 repetida). Las aristas conectan 24 nodos; los nodos 24 a 30 todavía no tienen aristas y no existe ruta hasta ellos. `grafos/prueba.py` carga el grafo y calcula el camino mínimo con el algoritmo de Dijkstra (`Camino_Minimo_Dijkstra`, con cola de prioridad). `PRM02_P02_EQUIPO1_grafos.py --origin-node A --dest-node B` convierte el camino en un fichero `data/points.json` (nodo de origen como $q_i$, nodos intermedios como waypoints y nodo de destino como $q_f$) y lo recorre con el navegador por campos de potencial. `grafos/visualize.py` es un editor gráfico del grafo. El Laboratorio 5 contiene una versión anterior de estas herramientas con un grafo de ejemplo de 14 nodos.
 
 ## 7. Control por voz con OpenAI Realtime y FastMCP
 
@@ -229,6 +235,12 @@ La entrega final permite ordenar destinos al robot por voz. La documentación co
 - `robot_bridge.py`: servidor FastAPI en el puerto 8000 que conecta por WebSocket el navegador con la API Realtime de OpenAI (modelo `gpt-4o-realtime-preview-2024-12-17`) y traslada las llamadas a herramientas al servidor MCP.
 - `mcp_server.py`: servidor FastMCP con transporte SSE en el puerto 8001 que expone cuatro herramientas: `list_available_locations`, `navigate_robot(destination_id, origin_id)`, `emergency_stop` y `get_robot_status`.
 - `robot_service.py`: controlador que mantiene la conexión Bluetooth, calcula la ruta con Dijkstra, ejecuta la navegación en un hilo con su propio bucle de eventos y guarda el último estado en `last_state.json`.
+
+Limitaciones y seguridad del control por voz:
+
+- `mcp_server.py` y `robot_bridge.py` escuchan en todas las interfaces de red (`0.0.0.0`) y no exigen autenticación. Solo deben ejecutarse en una red de confianza o con los puertos 8000 y 8001 cerrados en el cortafuegos.
+- `emergency_stop` envía velocidad cero, pero no cancela la misión en curso: la señal de parada solo se comprueba antes de iniciar la misión y el bucle de control vuelve a enviar velocidades en el ciclo siguiente. El robot debe permanecer al alcance para apagarlo manualmente.
+- El modelo y la interfaz beta que usa `robot_bridge.py` fueron [retirados por OpenAI](https://developers.openai.com/api/docs/deprecations) el 7 y el 12 de mayo de 2026, y el puente consulta un atributo (`closed`) que no existe en `websockets` 14 o posterior. El control por voz requiere adaptar ese fichero; la navegación entre nodos sin voz no depende de él.
 
 La carpeta `prototipo_realtime/` conserva un prototipo anterior que conecta directamente con la API Realtime y simula las acciones del robot por consola. `terceros/realtime-to-mcp/` contiene una copia de la biblioteca TypeScript de terceros Realtime MCP Proxy, con su propia licencia MIT; no la usa el código Python.
 
@@ -243,14 +255,14 @@ La carpeta `prototipo_realtime/` conserva un prototipo anterior que conecta dire
 | [`laboratorio_5_campos_de_potencial/`](laboratorio_5_campos_de_potencial/) | Implementación de referencia del algoritmo, waypoints, registros del 13 de noviembre de 2025 y herramientas de análisis. |
 | [`navegacion_por_nodos/`](navegacion_por_nodos/) | Mapeo por teleoperación, navegación Bug2 entre nodos, interfaz Tkinter y telemetría. |
 | [`navegacion_topologica_por_voz/`](navegacion_topologica_por_voz/) | Entrega final: campos de potencial, grafo con Dijkstra, servidor MCP, puente de voz e interfaz web. |
-| [`docs/`](docs/) | Artículo técnico formal en español ([`paper_es.pdf`](docs/paper_es.pdf)) e inglés ([`paper_en.pdf`](docs/paper_en.pdf)). |
+| [`docs/`](docs/) | Artículo técnico formal en español ([`paper_es.pdf`](docs/paper_es.pdf)) e inglés ([`paper_en.pdf`](docs/paper_en.pdf)), y figuras de los registros con el script que las genera (`figures/`). |
 | [`calibracion/`](calibracion/) | Datos de calibración de los siete sensores IR. |
 | [`ejemplos_sdk/`](ejemplos_sdk/) | Ejemplos básicos del SDK y referencia de comandos del Create 3. |
 | `requirements.txt` | Dependencias de Python del repositorio completo. |
 
 ## 9. Requisitos e instalación
 
-El código está escrito en Python 3 y se comunica con el robot por Bluetooth mediante `irobot-edu-sdk`. Para instalar todas las dependencias:
+El código requiere Python 3.10 o posterior y se comunica con el robot por Bluetooth mediante `irobot-edu-sdk`. Para instalar todas las dependencias:
 
 ```bash
 python -m venv .venv
@@ -267,7 +279,7 @@ pip install -r requirements.txt
 | Configuración y utilidades | `pyyaml>=6.0`, `python-dotenv>=1.0.0` |
 | Teleoperación | `pynput>=1.7.6` |
 | Interfaz gráfica | `customtkinter>=5.2.0` |
-| Control por voz | `openai>=1.0.0`, `openai-agents[voice]>=0.1.0`, `mcp>=0.9.0`, `fastmcp>=0.1.0`, `fastapi>=0.104.0`, `uvicorn[standard]>=0.24.0`, `websockets>=12.0`, `websocket-client>=1.6.0` |
+| Control por voz | `openai>=1.0.0`, `openai-agents[voice]>=0.1.0`, `mcp>=1.2.0,<2.0`, `fastmcp>=0.1.0`, `fastapi>=0.104.0`, `uvicorn[standard]>=0.24.0`, `websockets>=12.0`, `websocket-client>=1.6.0` |
 | Audio | `sounddevice>=0.4.6`, `pyaudio>=0.2.14`, `pydub>=0.25.1` |
 
 `pyaudio` necesita PortAudio y `pydub` necesita FFmpeg instalados en el sistema (en macOS, `brew install portaudio ffmpeg`; en Debian o Ubuntu, `sudo apt-get install portaudio19-dev ffmpeg`). Solo son necesarios para el control por voz. `navegacion_por_nodos/requirements.txt` y `navegacion_topologica_por_voz/prototipo_realtime/requirements.txt` recogen los subconjuntos de esas dos carpetas. El control por voz requiere además un fichero `.env` en `navegacion_topologica_por_voz/` con la variable `OPENAI_API_KEY`.
@@ -336,5 +348,6 @@ python PRM02_P02_EQUIPO1_grafos.py --origin-node 5 --dest-node 4 --potential con
 
 - **SDK oficial utilizado:** toda la comunicación Bluetooth Low Energy, lectura de odometría, sensores infrarrojos y control diferencial del robot se apoya en el módulo oficial de **iRobot Education**, [`iRobotEducation/irobot-edu-python-sdk`](https://github.com/iRobotEducation/irobot-edu-python-sdk) para **iRobot Create 3**.
 - **Documentación académica:** [`docs/paper_es.pdf`](docs/paper_es.pdf) (ES) · [`docs/paper_en.pdf`](docs/paper_en.pdf) (EN).
+- **Autores del proyecto:** Alan Ariel Salazar y Yago Ramos Sánchez, según las cabeceras del código. Proyecto de dos personas de la asignatura Robots Autónomos, impartida por el profesor Eladio Dapena.
 - **Autor del artículo técnico:** Alan Ariel Salazar (Grado en Ingeniería en Sistemas Inteligentes, Universidad Intercontinental de la Empresa — UIE).
 - **Periodo experimental:** octubre a diciembre de 2025.
