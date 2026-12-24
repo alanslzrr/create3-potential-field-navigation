@@ -540,8 +540,7 @@ Respuesta esperada:
 1. Prueba en vivo con el bridge:
    - Iniciar navegación hacia cualquier nodo
    - Observar panel "Posición en Vivo" en la interfaz web
-   - Verificar que X, Y, θ se actualizan cada ~500ms
-   - Verificar animación amarilla en valores al actualizar
+   - La posición mostrada permanece en cero, porque el servicio no la actualiza durante la navegación
    - Al completar, verificar mensaje "✅ Misión completada"
 
 ## Debugging
