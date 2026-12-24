@@ -16,7 +16,7 @@ openai-agents[voice]>=0.1.0
 # ============================================
 # Model Context Protocol (MCP)
 # ============================================
-mcp>=0.9.0
+mcp>=1.2.0,<2.0  # mcp_server.py importa mcp.server.fastmcp, que no existe en mcp 2.x
 fastmcp>=0.1.0
 
 # ============================================
@@ -53,17 +53,12 @@ customtkinter>=5.2.0
 # ============================================
 # Audio y Voz (OPCIONAL - Solo para navegacion_topologica_por_voz/prototipo_realtime)
 # ============================================
-# IMPORTANTE: pyaudio requiere PortAudio instalado en el sistema
-# 
-# Para instalar automáticamente todas las dependencias:
-#   ./install.sh
-#
-# O manualmente:
+# IMPORTANTE: pyaudio requiere PortAudio y pydub requiere FFmpeg. Instalar antes:
 #   macOS: brew install portaudio ffmpeg
 #   Ubuntu/Debian: sudo apt-get install portaudio19-dev ffmpeg
 #   Windows: Instalar PortAudio y FFmpeg desde sus sitios web
 #
 sounddevice>=0.4.6
-pyaudio>=0.2.14  # Requiere PortAudio instalado primero (usa install.sh)
+pyaudio>=0.2.14  # Requiere PortAudio instalado primero
 pydub>=0.25.1    # Requiere FFmpeg instalado primero
 

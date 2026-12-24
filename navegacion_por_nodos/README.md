@@ -11,7 +11,7 @@ Sistema de mapeo y navegación autónoma entre nodos para el iRobot Create 3, de
   - `Potential`: navegación por campos de potencial con `core/potential_nav.py`.
 - Seguridad y telemetría: `core/safety.py` supervisa IR, bumpers y sensores de caída, y `core/telemetry.py` registra pose, comandos y batería a 10 Hz en `nodes/logs/`.
 
-El algoritmo Bug2 y sus condiciones de abandono del bordeo se resumen en el [README principal](../README.md#5-prototipo-previo-navegación-bug2-sobre-un-mapa-de-nodos) y se documentan en detalle en [`docs/documentacion_tecnica.md`](docs/documentacion_tecnica.md).
+El algoritmo Bug2 y sus condiciones de abandono del bordeo se resumen en el [README principal](../README.es.md#5-prototipo-previo-navegación-bug2-sobre-un-mapa-de-nodos) y se documentan en detalle en [`docs/documentacion_tecnica.md`](docs/documentacion_tecnica.md).
 
 ## Contenido
 

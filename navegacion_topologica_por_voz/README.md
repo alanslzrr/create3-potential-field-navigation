@@ -10,7 +10,7 @@ Sistema integrado de la entrega final de la asignatura. El robot navega entre lo
 4. `robot_service.py` calcula el camino mínimo con `grafos/prueba.py` (`Camino_Minimo_Dijkstra`) sobre `grafos/grafo.json`, convierte los nodos del camino en $q_i$, waypoints y $q_f$, y ejecuta la navegación con `CombinedPotentialNavigator` de `PRM02_P02_EQUIPO1_grafos.py` en un hilo con su propio bucle de eventos.
 5. Al terminar, el último nodo y la orientación del robot se guardan en `last_state.json` para la siguiente orden, y la telemetría se envía a la interfaz web.
 
-El mapa `grafos/grafo.json` contiene 31 nodos con nombre (por ejemplo `inicio`, `impresora_3d`, `mesa_profesor`, `aula_307` o `fin_pasillo`), sus coordenadas y 33 aristas no dirigidas con peso.
+El mapa `grafos/grafo.json` contiene 31 nodos con nombre (por ejemplo `inicio`, `impresora_3d`, `mesa_profesor`, `ascensor` o `puerta_cambio_ala`), sus coordenadas y 32 aristas no dirigidas con peso; el fichero tiene 33 entradas porque la arista 19-21 está repetida. Las aristas conectan 24 nodos.
 
 ## Contenido
 
@@ -31,7 +31,7 @@ El mapa `grafos/grafo.json` contiene 31 nodos con nombre (por ejemplo `inicio`, 
 | `docs/integracion_mcp.md` | Documentación de la arquitectura de voz y MCP. |
 | `docs/informe_tecnico.md` | Informe técnico de la navegación con campos de potencial, waypoints y grafo. |
 | `docs/flujo_de_trabajo.txt` | Diagrama del flujo de `PRM02_P02_EQUIPO1_grafos.py`. |
-| `docs/memoria_yago_ramos_alan_salazar.pdf` | Memoria en PDF de la entrega. |
+| [`../docs/paper_es.pdf`](../docs/paper_es.pdf), [`../docs/paper_en.pdf`](../docs/paper_en.pdf) | Artículo técnico del proyecto, en español y en inglés. |
 | `docs/calibracion.md` | Copia de la calibración de los sensores IR. |
 | `terceros/realtime-to-mcp/` | Copia de la biblioteca TypeScript de terceros Realtime MCP Proxy (licencia MIT propia). El código Python no la utiliza. |
 
@@ -59,7 +59,13 @@ python PRM02_P02_EQUIPO1_grafos.py --origin-node 5 --dest-node 4 --potential con
 python grafos/visualize.py
 ```
 
-`docs/integracion_mcp.md` menciona los scripts `start_services.bat` y `start_services.ps1`, que no forman parte del repositorio.
+## Limitaciones y seguridad
+
+- `mcp_server.py` (puerto 8001) y `robot_bridge.py` (puerto 8000) escuchan en todas las interfaces de red (`0.0.0.0`) y no exigen autenticación. Solo deben ejecutarse en una red de confianza o con esos puertos cerrados en el cortafuegos.
+- `emergency_stop` envía velocidad cero, pero no cancela la misión en curso: la señal de parada solo se comprueba antes de iniciar la misión y el bucle de `navigate()` vuelve a enviar velocidades en el ciclo siguiente. No debe ser la única medida de parada: el robot debe permanecer al alcance para apagarlo manualmente.
+- El puente usa el modelo `gpt-4o-realtime-preview-2024-12-17` y la interfaz `OpenAI-Beta: realtime=v1`, [retirados por OpenAI](https://developers.openai.com/api/docs/deprecations) el 7 y el 12 de mayo de 2026. Además consulta el atributo `closed` de la conexión, que no existe en `websockets` 14 o posterior. El control por voz requiere adaptar `robot_bridge.py` a la interfaz actual; la navegación entre nodos sin voz no depende de él.
+- El campo `position` de `get_robot_status` se inicializa a cero y no se actualiza durante la navegación.
+- Los nodos 24 a 30 del mapa (entre ellos `aula_307` y `fin_pasillo`) no tienen aristas, por lo que no existe ruta hasta ellos.
 
 ## Dependencia de los laboratorios
 
@@ -73,4 +79,4 @@ Esta carpeta no importa código de otras carpetas: reutiliza el de los laborator
 | `laboratorio_4_potencial_punto_a_punto/` | Origen del algoritmo de campos de potencial, a través del Laboratorio 5. |
 | `calibracion/` | Factores de sensibilidad de los sensores IR presentes en `src/config.py`. |
 
-La descripción completa del algoritmo de esquive y de la progresión de los laboratorios está en el [README principal](../README.md).
+La descripción completa del algoritmo de esquive y de la progresión de los laboratorios está en el [README principal](../README.es.md).
