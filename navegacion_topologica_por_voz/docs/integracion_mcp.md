@@ -240,7 +240,7 @@ Este diseño balancea responsividad vs overhead de red/CPU y evita conflictos de
 ### Dependencias Requeridas
 
 ```bash
-pip install mcp fastapi uvicorn websockets python-dotenv pydub aiohttp
+pip install "mcp>=1.2,<2" fastapi uvicorn websockets python-dotenv pydub aiohttp
 ```
 
 **CRÍTICO:** También necesitas `ffmpeg` instalado en tu sistema para la conversión de audio:
@@ -256,8 +256,6 @@ Dependencias ya existentes en el proyecto:
 
 ```
 navegacion_topologica_por_voz/
-├── start_services.bat           # Script de inicio para Windows CMD
-├── start_services.ps1           # Script de inicio para PowerShell
 ├── mcp_server.py                # Servidor MCP con transporte SSE (puerto 8001)
 ├── robot_bridge.py              # Servidor bridge FastAPI (puerto 8000)
 ├── robot_service.py             # Controlador del robot
@@ -305,21 +303,7 @@ Si es la primera vez, el sistema no conocerá la ubicación inicial. Opciones:
 
 ## Uso del Sistema
 
-### Opción 1: Inicio Automático (Recomendado)
-
-Usar el script de inicio que abre ambos servidores automáticamente:
-
-**Windows (PowerShell):**
-```powershell
-.\start_services.ps1
-```
-
-**Windows (CMD):**
-```cmd
-start_services.bat
-```
-
-### Opción 2: Inicio Manual
+### Inicio de los servidores
 
 Abrir **dos terminales** y ejecutar en orden:
 
@@ -499,6 +483,8 @@ Usuario: "¡Para!"
 - Estado cambia a "IDLE"
 - Usuario escucha: "Parada de emergencia ejecutada"
 
+**Limitación:** `emergency_stop()` no interrumpe el bucle de control de una misión en curso. La señal de cancelación solo se comprueba antes de iniciar la misión, por lo que `navigate()` vuelve a enviar velocidades a las ruedas en el ciclo siguiente aunque el estado publicado sea `IDLE`. No debe ser la única medida de parada: el robot debe permanecer al alcance para apagarlo manualmente.
+
 ### Ejemplo 4: Consulta de Estado
 
 Usuario: "¿Cómo vas?"
@@ -551,16 +537,7 @@ Respuesta esperada:
 
 ### Test 5: Telemetría en Vivo (NUEVO)
 
-1. Ejecutar suite de pruebas de telemetría:
-   ```bash
-   python test_telemetry.py
-   ```
-2. Verificar que pasan 3/3 pruebas:
-   - Registro de callback
-   - Status incluye posición
-   - Simulación de telemetría
-
-3. Prueba en vivo con el bridge:
+1. Prueba en vivo con el bridge:
    - Iniciar navegación hacia cualquier nodo
    - Observar panel "Posición en Vivo" en la interfaz web
    - Verificar que X, Y, θ se actualizan cada ~500ms
@@ -640,7 +617,7 @@ curl https://api.openai.com/v1/models \
 ### Problemas Comunes y Soluciones
 
 #### Error: "ModuleNotFoundError: No module named 'mcp'"
-Solución: `pip install mcp`
+Solución: `pip install "mcp>=1.2,<2"`
 
 #### Error: "OPENAI_API_KEY no está configurada"
 Causa: Falta archivo `.env` o variable no está definida
@@ -1069,8 +1046,6 @@ Archivos nuevos creados:
 - `static/index.html`: 650 líneas (interfaz web + posición en vivo)
 - `robot_service.py`: 430 líneas (controlador del robot + telemetría)
 - `mcp_server.py`: 204 líneas (servidor MCP)
-- `test_mcp_server.py`: 296 líneas (suite de pruebas base)
-- `test_telemetry.py`: 190 líneas (suite de pruebas telemetría)
 - `last_state.json`: Estado persistente
 
 Archivos existentes (sin modificaciones):
@@ -1080,10 +1055,6 @@ Archivos existentes (sin modificaciones):
 - `grafos/prueba.py`: 408 líneas
 
 Total del sistema: ~5800 líneas de código Python/HTML/JS
-
-Cobertura de pruebas:
-- Suite base: 6/6 pruebas pasadas (imports, grafo, Dijkstra, controlador, nombres, persistencia)
-- Suite telemetría: 3/3 pruebas pasadas (callback, status, simulación)
 
 ## Notas Técnicas
 
