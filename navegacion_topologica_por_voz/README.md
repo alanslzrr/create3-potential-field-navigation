@@ -79,4 +79,4 @@ Esta carpeta no importa código de otras carpetas: reutiliza el de los laborator
 | `laboratorio_4_potencial_punto_a_punto/` | Origen del algoritmo de campos de potencial, a través del Laboratorio 5. |
 | `calibracion/` | Factores de sensibilidad de los sensores IR presentes en `src/config.py`. |
 
-La descripción completa del algoritmo de esquive y de la progresión de los laboratorios está en el [README principal](../README.md).
+La descripción completa del algoritmo de esquive y de la progresión de los laboratorios está en el [README principal](../README.es.md).

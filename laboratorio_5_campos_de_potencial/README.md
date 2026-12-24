@@ -1,6 +1,6 @@
 # Laboratorio 5 — Campos de potencial con waypoints
 
-Quinta práctica evaluada, finalizada el 11 de noviembre de 2025. Contiene la implementación de referencia del algoritmo de esquive por campos de potencial descrito en el [README principal](../README.md#2-algoritmo-de-esquive-por-campos-de-potencial) y la amplía con navegación secuencial por waypoints: el robot recorre $q_i \rightarrow wp_1 \rightarrow \dots \rightarrow wp_n \rightarrow q_f$ con una tolerancia de llegada que crece con la distancia recorrida.
+Quinta práctica evaluada, finalizada el 11 de noviembre de 2025. Contiene la implementación de referencia del algoritmo de esquive por campos de potencial descrito en el [README principal](../README.es.md#2-algoritmo-de-esquive-por-campos-de-potencial) y la amplía con navegación secuencial por waypoints: el robot recorre $q_i \rightarrow wp_1 \rightarrow \dots \rightarrow wp_n \rightarrow q_f$ con una tolerancia de llegada que crece con la distancia recorrida.
 
 ## Contenido
 
@@ -39,4 +39,4 @@ Los scripts deben ejecutarse desde esta carpeta, ya que importan `src` y usan la
 
 ## Relación con el resto del trabajo
 
-La entrega final (`navegacion_topologica_por_voz`) parte de una copia de este laboratorio. Sobre ella añade la prioridad del objetivo frente a los obstáculos cercanos a un waypoint, la planificación de rutas con Dijkstra sobre el mapa del edificio y el control por voz. Los cambios respecto a esta carpeta se detallan en el [README principal](../README.md#4-progresión-de-los-laboratorios-hacia-la-entrega-final).
+La entrega final (`navegacion_topologica_por_voz`) parte de una copia de este laboratorio. Sobre ella añade la prioridad del objetivo frente a los obstáculos cercanos a un waypoint, la planificación de rutas con Dijkstra sobre el mapa del edificio y el control por voz. Los cambios respecto a esta carpeta se detallan en el [README principal](../README.es.md#4-progresión-de-los-laboratorios-hacia-la-entrega-final).
