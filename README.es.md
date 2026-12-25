@@ -4,6 +4,8 @@
 
 **Un robot pequeño que llega a la sala que le pides y esquiva los obstáculos del camino.**
 
+[Presentación del proyecto](https://alansalazar.com/es/projects/robot-create-3/1)
+
 El proyecto surge de la necesidad de dar navegación autónoma a un robot de bajo coste que no tiene escáner láser ni un mapa detallado del edificio. Su principal propuesta de valor es conseguirlo con los sensores que el robot ya incorpora: el usuario indica el destino y el robot planifica la ruta y reacciona a lo que encuentra.
 
 Este repositorio reúne el sistema de navegación autónoma sobre un robot **iRobot Create 3** programado en Python mediante el módulo oficial [`irobot-edu-python-sdk`](https://github.com/iRobotEducation/irobot-edu-python-sdk) de **iRobot Education**. El núcleo del trabajo es un algoritmo de navegación reactiva por campos de potencial: un potencial atractivo conduce al robot hacia su objetivo y un potencial repulsivo, calculado a partir de los siete sensores infrarrojos de proximidad, lo aparta de los obstáculos. El controlador se acopla en la arquitectura unificada final con planificación de rutas mediante Dijkstra sobre un grafo topológico y control por voz a través de MCP.

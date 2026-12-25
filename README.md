@@ -4,6 +4,8 @@
 
 **A small robot that reaches the room you ask for and avoids the obstacles on the way.**
 
+[Project presentation](https://alansalazar.com/projects/robot-create-3/1)
+
 The project comes from the need to give autonomous navigation to a low-cost robot that has no laser scanner and no detailed map of the building. Its main value is to achieve it with the sensors that the robot already has: the user names a destination, and the robot plans the route and reacts to what it finds.
 
 This repository contains an indoor navigation system for the iRobot Create 3, a differential-drive robot with seven infrared (IR) proximity sensors and wheel odometry, without LiDAR or SLAM. A reactive controller combines an attractive potential towards the goal with a repulsive potential computed from the calibrated IR readings. A Dijkstra planner over a topological map of the building supplies the sequence of goals, and a voice interface built on a realtime speech API and the Model Context Protocol (MCP) selects the destination. In nine logged runs on a six-goal, 11.73 m circuit, seven runs passed the five intermediate goals and ended 5.5 to 10.4 cm from the final one. The system is written in Python with `irobot-edu-sdk` (Bluetooth Low Energy), FastMCP, FastAPI, WebSockets, NumPy, pandas and Matplotlib.
